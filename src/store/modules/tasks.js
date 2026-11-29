@@ -2089,6 +2089,7 @@ const mutations = {
       // renders with a broken avatar until the page is reloaded.
       helpers.enrichCommentAuthors(comment)
       localComment.replies = comment.replies
+      if ('is_draft' in comment) localComment.is_draft = comment.is_draft
     }
   },
 
