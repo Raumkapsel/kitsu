@@ -56,7 +56,7 @@
               :is-pinned="comment.pinned"
               :is-editable="isEditable"
               :can-toggle-for-client="canToggleForClient"
-              :can-toggle-draft="canToggleForClient"
+              :can-toggle-draft="canToggleDraft"
               :is-draft="comment.is_draft"
               :can-move="canMoveComment"
               @pin-clicked="
@@ -808,6 +808,7 @@ const isConcept = computed(() => {
 })
 
 const canToggleForClient = computed(() => isCurrentUserManager.value)
+const canToggleDraft = computed(() => isCurrentUserManager.value)
 
 // The person page sits behind the login, and stays out of the clients' reach.
 const isAvatarLink = computed(

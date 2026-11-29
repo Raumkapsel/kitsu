@@ -802,8 +802,10 @@ const runAddComment = (
   if (props.isStatusLocked || isDraft.value) {
     // The selector is hidden in this mode, so nothing could have moved the
     // status. Re-read it from the task anyway: the API rejects a comment
-    // that carries any other one.
+    // that carries any other one. The emit below sends the parameter, which
+    // the click captured before this reassignment: force both.
     task_status_id.value = props.task.task_status_id
+    taskStatusId = props.task.task_status_id
   }
   // A status id that no longer resolves usually means a stale cache, so tell
   // the user to reload rather than posting a comment with no status.
@@ -1118,6 +1120,9 @@ watch(
 
 watch(mode, () => {
   if (mode.value === 'publish') {
+    // A draft cannot carry previews: the toggle hides in this mode, so its
+    // state must not live on invisibly.
+    isDraft.value = false
     checklistItems.value = []
     attachments.value = []
     if (text.value && text.value.length > 0) {

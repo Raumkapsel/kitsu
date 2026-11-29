@@ -151,6 +151,7 @@ const showCommentsAtOnce = (context, comments) => {
         text,
         checklist,
         forClient,
+        isDraft,
         attachmentNames
       }) => [
         taskId,
@@ -165,6 +166,7 @@ const showCommentsAtOnce = (context, comments) => {
           text: text || '',
           checklist: checklist || [],
           for_client: forClient || false,
+          is_draft: isDraft || false,
           // Zou dates are UTC, without a zone.
           created_at: new Date().toISOString().slice(0, 19),
           acknowledgements: [],
