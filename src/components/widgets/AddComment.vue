@@ -328,6 +328,19 @@
             <eye-icon class="icon" v-if="forClient" />
             <eye-off-icon class="icon" v-else />
           </button>
+          <button
+            type="button"
+            class="button draft-toggle"
+            :class="{ active: isDraft }"
+            :title="
+              isDraft ? $t('comments.draft_on') : $t('comments.draft_off')
+            "
+            @click="isDraft = !isDraft"
+            v-if="isCurrentUserManager && mode === 'status'"
+          >
+            <lock-icon class="icon" v-if="isDraft" />
+            <lock-open-icon class="icon" v-else />
+          </button>
           <div class="filler"></div>
           <combobox-status
             class="status-selector"
@@ -336,7 +349,7 @@
             :task-status-list="taskStatus"
             :production-id="task.project_id"
             v-model="task_status_id"
-            v-if="!isStatusLocked"
+            v-if="!isStatusLocked && !isDraft"
           />
           <button-simple
             class="post-button"
@@ -456,7 +469,7 @@ import {
 import { useRoute } from 'vue-router'
 import { useStore } from 'vuex'
 import AtTa from 'vue-at/dist/vue-at-textarea'
-import { EyeIcon, EyeOffIcon } from 'lucide-vue-next'
+import { EyeIcon, EyeOffIcon, LockIcon, LockOpenIcon } from 'lucide-vue-next'
 
 import drafts from '@/lib/drafts'
 import { remove } from '@/lib/models'
@@ -613,6 +626,7 @@ const isCurrentUserManager = computed(() =>
     : store.getters.isCurrentUserManager
 )
 const forClient = ref(false)
+const isDraft = ref(false)
 const productionMap = computed(() => store.getters.productionMap)
 const taskStatusForCurrentUser = computed(
   () => store.getters.taskStatusForCurrentUser
@@ -785,7 +799,7 @@ const runAddComment = (
   if (!isValidForm.value) {
     return
   }
-  if (props.isStatusLocked) {
+  if (props.isStatusLocked || isDraft.value) {
     // The selector is hidden in this mode, so nothing could have moved the
     // status. Re-read it from the task anyway: the API rejects a comment
     // that carries any other one.
@@ -853,7 +867,8 @@ const runAddComment = (
     taskStatusId,
     revisionVal,
     linkVal,
-    forClient.value
+    forClient.value,
+    isDraft.value
   )
 }
 
@@ -864,6 +879,7 @@ const reset = () => {
   checklistItems.value = []
   nextRevision.value = undefined
   forClient.value = false
+  isDraft.value = false
 }
 
 const focus = () => {
