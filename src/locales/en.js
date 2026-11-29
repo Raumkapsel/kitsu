@@ -289,7 +289,6 @@ export default {
     draft_on: 'Text unpublished, visible to management only. Click to make the text visible to the team',
     unpublished_badge: 'Unpublished',
     publish_comment: 'Publish',
-    unpublish: 'Unpublish',
     edit_title: 'Edit comment',
     edited_by: 'Edited by {name}',
     action_error: 'Could not save. Please try again.',

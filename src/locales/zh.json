@@ -184,7 +184,6 @@
       "draft_on": "文本未发布，仅管理层可见。点击以使文本对团队可见",
       "unpublished_badge": "未发布",
       "publish_comment": "发布",
-      "unpublish": "取消发布",
       "player": {
         "audio_unavailable": "音频不可用",
         "image_unavailable": "图像不可用",

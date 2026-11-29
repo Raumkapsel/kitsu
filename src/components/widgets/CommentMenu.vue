@@ -26,9 +26,9 @@
       @click="$emit('toggle-draft-clicked')"
       @keydown.enter.prevent="$emit('toggle-draft-clicked')"
       @keydown.space.prevent="$emit('toggle-draft-clicked')"
-      v-if="canToggleDraft"
+      v-if="canToggleDraft && isDraft"
     >
-      {{ isDraft ? $t('comments.publish_comment') : $t('comments.unpublish') }}
+      {{ $t('comments.publish_comment') }}
     </div>
     <div
       role="button"
